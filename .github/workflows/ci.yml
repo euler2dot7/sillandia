@@ -18,5 +18,5 @@ jobs:
         run: tests/run.sh
       - name: Lint and build
         run: ./gradlew lintDebug assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: sillandia-debug-apk, path: app/build/outputs/apk/debug/*.apk }
