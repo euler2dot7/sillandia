@@ -13,7 +13,7 @@ and that stars and the chosen language are saved.
 """
 import html, re, subprocess, sys, time
 
-PKG = "it.sillabe.sillandia"
+PKG = "it.golovchenko.sillandia"
 ACTIVITY = "/it.sillabe.sillandia.ui.MainActivity"
 PARENTS = {"it": "Per i genitori", "ru": "Для родителей"}
 LANGUAGES = {"it": "Italiano", "ru": "Русский"}

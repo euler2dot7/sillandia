@@ -34,7 +34,7 @@ Play asks for.
 
 Build the bundle with `./gradlew bundleRelease` and upload
 `app/build/outputs/bundle/release/app-release.aab`. The application id,
-`it.sillabe.sillandia`, can never change after the first upload.
+`it.golovchenko.sillandia`, can never change after the first upload.
 
 Texts and pictures are in `fastlane/metadata/android/`, one folder per language
 (`en-US` has no screenshots). In Play Console, add each language as a translation of
