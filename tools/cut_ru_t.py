@@ -7,7 +7,8 @@ full: this script leaves only the "во".
 
 Before a /т/ is heard the mouth is closed for about 120 ms: the cut goes into that
 silence, with a short fade. Trim outer silence first (ffmpeg silenceremove).
-Clips shorter than half a second are already cut and are left alone.
+Clips shorter than half a second are already cut and are left alone, and so are
+the finished .ogg files: run this before tools/to_opus.py.
 """
 import re
 import subprocess
@@ -40,6 +41,8 @@ def closure_start(f):
 def main():
     for key in KEYS:
         f = AUDIO_RU / f"syl_{key}.mp3"
+        if f.with_suffix(".ogg").exists() and not f.exists():
+            continue  # finished
         if not f.exists():
             print(f"MISSING {f.name}")
             continue

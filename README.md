@@ -61,7 +61,7 @@ cd sillandia
 ./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`assembleRelease` makes the small APK (about 2 MB) and `bundleRelease` the `.aab`
+`assembleRelease` makes the small APK (about 1.3 MB) and `bundleRelease` the `.aab`
 for Google Play. They are signed when `RELEASE_STORE_FILE`,
 `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` are in
 `~/.gradle/gradle.properties`, and unsigned otherwise.
