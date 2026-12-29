@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'it.sillabe.sillandia'
+    compileSdk 36
+
+    defaultConfig {
+        // An application id can never change once the app is on Google Play.
+        applicationId 'it.sillabe.sillandia'
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // The signing key is never in the project: it comes from RELEASE_STORE_FILE
+    // and friends in ~/.gradle/gradle.properties, or from ORG_GRADLE_PROJECT_*
+    // environment variables. Without them the release is unsigned.
+    def uploadKey = providers.gradleProperty('RELEASE_STORE_FILE').orNull
+    if (uploadKey != null) {
+        signingConfigs {
+            release {
+                storeFile file(uploadKey)
+                storePassword providers.gradleProperty('RELEASE_STORE_PASSWORD').orNull
+                keyAlias providers.gradleProperty('RELEASE_KEY_ALIAS').orNull
+                keyPassword providers.gradleProperty('RELEASE_KEY_PASSWORD').orNull
+            }
+        }
+    }
+
+    // No splits by language: the game's language can be changed inside the app.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
+    buildTypes {
+        release {
+            if (uploadKey != null) signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // No Google-specific metadata blob in the APK (wanted by F-Droid).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+}
+
+// Intentionally no dependencies { } block: only the Android SDK is used.

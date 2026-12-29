@@ -1,0 +1,9 @@
+name: Idea
+description: A new game, words, a language or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and how would it help the child?
+    validations: { required: true }

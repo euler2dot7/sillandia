@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+__pycache__/
+
+# Built apps and signing keys never go in the repository.
+*.apk
+*.aab
+*.jks
+*.keystore
+
+.idea/
+*.iml
+.DS_Store
+
+# Local copies of the built app.
+/dist/

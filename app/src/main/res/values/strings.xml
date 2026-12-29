@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sillandia</string>
+    <string name="game_language">Language of the game</string>
+    <string name="parents_title">For parents</string>
+    <string name="parents_text"><b>Privacy policy</b>\n\nThis app does not collect, transmit or share any personal data, of children or of adults.\n\n• There are no accounts, and we do not ask for a name, age or e-mail address.\n• There are no ads, purchases, analytics or tracking tools.\n• The app requests no permissions: it does not use the Internet, microphone, camera, location or files.\n\nOnly the stars won, the syllables to practise again and the chosen language are kept on the device. They are never sent to us. They are deleted by uninstalling the app or clearing its data.\n\nDeveloper: euler2dot7. For questions, use the contact address on the app\'s Google Play page, or the project\'s GitHub page (euler2dot7/sillandia).\n\n<b>Credits</b>\n\nFree software, GNU GPL version 3 or later.\nBaloo 2 typeface: Copyright 2019 The Baloo 2 Project Authors, SIL Open Font License 1.1.\nThe voices are synthesized.</string>
+</resources>
