@@ -4,6 +4,7 @@ package it.sillabe.sillandia.ui.screen;
 import android.content.Context;
 import android.view.Gravity;
 import it.sillabe.sillandia.domain.model.Rounds;
+import it.sillabe.sillandia.domain.model.Syllable;
 import it.sillabe.sillandia.presentation.RiverGameController;
 import it.sillabe.sillandia.ui.theme.Metrics;
 import it.sillabe.sillandia.ui.widget.RiverView;
@@ -46,10 +47,13 @@ final class RiverBody extends GameBody {
             shown = r;
             river.removeAllViews();
             tileViews.clear();
+            List<String> labels = new ArrayList<>();
+            for (Syllable choice : r.choices) labels.add(choice.text());
+            float font = TileView.fittedFont(getContext(), labels, tileWidth, tileHeight * 0.46f);
             for (int i = 0; i < r.choices.size(); i++) {
                 final int index = i;
                 String text = r.choices.get(i).text();
-                TileView tile = tile(text, text + i, tileWidth, tileHeight, tileHeight * 0.46f,
+                TileView tile = tile(text, text + i, tileWidth, tileHeight, font,
                         () -> c.onTileTap(index));
                 river.addView(tile);
                 tileViews.add(tile);

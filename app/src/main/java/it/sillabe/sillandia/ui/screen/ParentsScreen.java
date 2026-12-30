@@ -12,6 +12,7 @@ import it.sillabe.sillandia.R;
 import it.sillabe.sillandia.presentation.AppLang;
 import it.sillabe.sillandia.ui.theme.Metrics;
 import it.sillabe.sillandia.ui.theme.Palette;
+import it.sillabe.sillandia.ui.widget.FlowLayout;
 import it.sillabe.sillandia.ui.widget.PillView;
 import it.sillabe.sillandia.ui.widget.RoundButton;
 
@@ -49,20 +50,20 @@ public final class ParentsScreen extends LinearLayout {
         languages.setOrientation(VERTICAL);
         languages.setPadding(side, 0, side, Math.round(m.dp(16)));
         languages.addView(text(context, R.string.game_language, 16));
-        LinearLayout row = new LinearLayout(context);
-        row.setPadding(0, Math.round(m.dp(6)), 0, 0);
+        // Three languages do not fit on one row of a phone.
+        FlowLayout row = new FlowLayout(context, m.dp(8), m.dp(8), false);
         PillView selected = null;
         for (AppLang lang : AppLang.values()) {
             PillView pill = new PillView(context, lang.ownName(), m.dp(26)); // 48 units high, easy to touch
             pill.setSelected(lang == current);
             pill.setFocusable(true);
             pill.setOnClickListener(v -> onLanguage.onLanguage(lang));
-            LayoutParams params = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
-            params.rightMargin = Math.round(m.dp(8));
-            row.addView(pill, params);
+            row.addView(pill);
             if (lang == current) selected = pill;
         }
-        languages.addView(row);
+        LayoutParams rowParams = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+        rowParams.topMargin = Math.round(m.dp(6));
+        languages.addView(row, rowParams);
         addView(languages);
 
         LinearLayout column = new LinearLayout(context);

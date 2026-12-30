@@ -22,6 +22,8 @@ import it.sillabe.sillandia.ui.theme.Wonky;
 public final class TileView extends View {
     private static final int MOOD_ANIMATION_MS = 500;
     private static final int FADE_MS = 250;
+    /** How much of a tile's width its text may fill. */
+    private static final float MAX_TEXT_WIDTH = 0.80f;
 
     private final String label;
     private final String seed;
@@ -67,6 +69,19 @@ public final class TileView extends View {
 
         setContentDescription(label);
         setFocusable(true);
+    }
+
+    /**
+     * The font size at which every one of these labels fits a tile of this
+     * width. Tiles shown together share one size, so a long syllable (English
+     * has four-letter ones) makes its whole row a little smaller.
+     */
+    public static float fittedFont(Context context, Iterable<String> labels, float tileWidth, float fontSize) {
+        Paint paint = Fonts.paint(context, Fonts.EXTRA_BOLD, fontSize, Palette.INK);
+        float widest = 0;
+        for (String label : labels) widest = Math.max(widest, paint.measureText(label));
+        float room = tileWidth * MAX_TEXT_WIDTH;
+        return widest > room ? fontSize * room / widest : fontSize;
     }
 
     /** Whether touching does anything right now (false while the task is being spoken). */

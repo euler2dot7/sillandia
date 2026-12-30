@@ -34,7 +34,7 @@ final class BuildBody extends GameBody {
     private final ViewGroup dragLayer;
     private final int touchSlop;
     private Rounds.Build shown;
-    private float tileWidth, tileHeight;
+    private float tileWidth, tileHeight, pieceFont;
 
     // The drag in progress, if any.
     private int dragged = -1;
@@ -84,11 +84,13 @@ final class BuildBody extends GameBody {
         float design = (m.tablet ? 185f : 112f) - (count > 3 ? 30 : count > 2 ? 12 : 0);
         tileWidth = m.scaled(design);
         tileHeight = tileWidth * 0.72f;
+        pieceFont = TileView.fittedFont(getContext(), r.pieces, tileWidth, tileHeight * 0.44f);
+        float fit = pieceFont / (tileHeight * 0.44f);
 
         slots.removeAllViews();
         slotViews.clear();
         for (int i = 0; i < count; i++) {
-            SlotView slot = new SlotView(getContext(), tileWidth * 0.92f, tileHeight * 0.82f, tileHeight * 0.4f);
+            SlotView slot = new SlotView(getContext(), tileWidth * 0.92f, tileHeight * 0.82f, tileHeight * 0.4f * fit);
             // With a remote: OK on an empty slot puts down the piece that was picked up.
             slot.setFocusable(m.tv);
             slot.setOnClickListener(v -> {
@@ -103,8 +105,7 @@ final class BuildBody extends GameBody {
         for (int i = 0; i < r.pieces.size(); i++) {
             final int index = i;
             String text = r.pieces.get(i);
-            TileView piece = new TileView(getContext(), text, text + i + r.word.text(), tileWidth, tileHeight,
-                    tileHeight * 0.44f);
+            TileView piece = new TileView(getContext(), text, text + i + r.word.text(), tileWidth, tileHeight, pieceFont);
             // Remote, keyboard or accessibility "click": pick up, then put down.
             piece.setOnClickListener(v -> c.onPiecePressed(index));
             piece.setOnTouchListener((v, event) -> onPieceTouch(index, (TileView) v, event));
@@ -163,7 +164,7 @@ final class BuildBody extends GameBody {
         avatarStartX = pieceAt[0] - layerAt[0];
         avatarStartY = pieceAt[1] - layerAt[1];
         avatar = new TileView(getContext(), shown.pieces.get(index), shown.pieces.get(index) + index
-                + shown.word.text(), tileWidth, tileHeight, tileHeight * 0.44f);
+                + shown.word.text(), tileWidth, tileHeight, pieceFont);
         avatar.setScaleX(1.12f);
         avatar.setScaleY(1.12f);
         avatar.setFocusable(false);

@@ -3,6 +3,7 @@ package it.sillabe.sillandia.ui.screen;
 
 import android.content.Context;
 import it.sillabe.sillandia.domain.model.Rounds;
+import it.sillabe.sillandia.domain.model.Syllable;
 import it.sillabe.sillandia.presentation.ListenGameController;
 import it.sillabe.sillandia.ui.theme.Metrics;
 import it.sillabe.sillandia.ui.widget.FlowLayout;
@@ -35,10 +36,13 @@ final class ListenBody extends GameBody {
             tiles.removeAllViews();
             tileViews.clear();
             float width = m.scaled(190, 118), height = width * 0.74f;
+            List<String> labels = new ArrayList<>();
+            for (Syllable choice : r.choices) labels.add(choice.text());
+            float font = TileView.fittedFont(getContext(), labels, width, height * 0.46f);
             for (int i = 0; i < r.choices.size(); i++) {
                 final int index = i;
                 String text = r.choices.get(i).text();
-                TileView tile = tile(text, text + i, width, height, height * 0.46f, () -> c.onTileTap(index));
+                TileView tile = tile(text, text + i, width, height, font, () -> c.onTileTap(index));
                 tiles.addView(tile);
                 tileViews.add(tile);
             }

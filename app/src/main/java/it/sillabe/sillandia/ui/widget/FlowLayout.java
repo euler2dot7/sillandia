@@ -6,14 +6,22 @@ import android.view.View;
 import android.view.ViewGroup;
 
 /**
- * Lays children out in centred rows, starting a new row when one is full.
+ * Lays children out in rows, centred unless told otherwise, starting a new
+ * row when one is full.
  * Children draw outside their boxes (shadows, bounces), so nothing is clipped.
  */
 public final class FlowLayout extends ViewGroup {
     private final int spacing, runSpacing;
+    private final boolean centred;
 
     public FlowLayout(Context context, float spacing, float runSpacing) {
+        this(context, spacing, runSpacing, true);
+    }
+
+    /** @param centred false to start every row at the left edge, like text */
+    public FlowLayout(Context context, float spacing, float runSpacing, boolean centred) {
         super(context);
+        this.centred = centred;
         this.spacing = Math.round(spacing);
         this.runSpacing = Math.round(runSpacing);
         setClipChildren(false);
@@ -58,7 +66,7 @@ public final class FlowLayout extends ViewGroup {
                 rowHeight = Math.max(rowHeight, getChildAt(end).getMeasuredHeight());
                 end++;
             }
-            int x = (available - rowWidth) / 2;
+            int x = centred ? (available - rowWidth) / 2 : 0;
             for (int i = start; i < end; i++) {
                 View child = getChildAt(i);
                 int top = y + (rowHeight - child.getMeasuredHeight()) / 2;
