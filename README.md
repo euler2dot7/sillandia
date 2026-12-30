@@ -155,7 +155,7 @@ Words that break these rules (banana, tomato) are left out.
 |---|---|
 | [`app/`](app/) | The Android app |
 | [`tests/`](tests/) | Tests of the rules, and scripts that play the games on a device |
-| [`tools/`](tools/) | How to add a voice recording; `play_kit.py` makes the folder to upload to Google Play |
+| [`tools/`](tools/) | How to add a voice recording; `make_art.py` draws the icon and the store graphics; `play_kit.py` makes the folder to upload to Google Play |
 | [`fastlane/`](fastlane/metadata/android/) | Texts, graphics and screenshots for the app stores |
 | [`docs/`](docs/) | Web page, [privacy policy](docs/privacy.html), [how to release](docs/RELEASING.md) |
 

@@ -21,3 +21,13 @@ You do not need these scripts to build the app.
 4. `python tools/to_opus.py` turns the new MP3 files into Opus (it needs `ffmpeg` too).
 5. `tests/run.sh` checks that nothing is missing. Then listen: no script can judge a
    syllable as well as you.
+
+## The icon and the store graphics
+
+`python tools/make_art.py` draws the launcher icon in every size, the TV banner inside the
+app, and the store icon, feature graphic and TV banner of each language. Dino is drawn
+there as vector shapes: change him in one place and run the script again. It needs
+`rsvg-convert` (librsvg), Pillow and fontTools.
+
+`python tools/play_kit.py --build` then makes the folder to upload to Google Play
+(see [docs/RELEASING.md](../docs/RELEASING.md)).

@@ -196,8 +196,7 @@ def social_square(name, tagline, tiles, footer):
         size -= 4
     draw.text((n / 2, 170), name, font=font(name, size), fill=INK, anchor="mm")
     draw.text((n / 2, 170 + size * 0.74), tagline, font=font(tagline, int(size * 0.34)), fill=INK, anchor="mm")
-    icon = Image.open(ROOT / "app" / "src" / "main" / "res" / "drawable-xxxhdpi" / "ic_launcher_foreground.png").convert("RGBA")
-    dino = icon.crop(icon.getbbox())
+    dino = Image.open(ROOT / "docs" / "img" / "dino.png").convert("RGBA")   # drawn by tools/make_art.py
     dino = dino.resize((round(dino.width * 460 / dino.height), 460), Image.LANCZOS)
     image.alpha_composite(dino, (40, 470))
     colours = [((255, 211, 222), (231, 152, 175)), ((255, 232, 179), (232, 192, 110)), ((232, 218, 255), (191, 163, 236))]

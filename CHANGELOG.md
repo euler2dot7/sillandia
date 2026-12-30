@@ -14,6 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- A new app icon, with a bigger Dino and a syllable tile. `tools/make_art.py` draws it,
+  with the TV banners and the store graphics.
 - On a device in any other language the game now starts in English, not in Italian.
 - Language buttons on the parents' page wrap on narrow screens.
 
