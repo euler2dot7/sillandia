@@ -1,4 +1,4 @@
-Sillandia è il paese delle sillabe: Dino, un piccolo dinosauro, accompagna i bambini di circa quattro anni nei primi passi verso la lettura. Tutte le consegne sono dette a voce: non serve saper leggere.
+Sillandia è il paese delle sillabe: qui Dino, un piccolo dinosauro, accompagna i bambini nei primi passi verso la lettura. Cinque giochi tranquilli, tutti raccontati a voce: per giocare non serve saper leggere.
 
 CINQUE GIOCHI
 • Ascolta: senti una sillaba e toccala tra tre.
@@ -8,14 +8,16 @@ CINQUE GIOCHI
 • Fiume: acchiappa la sillaba che senti mentre galleggia sull'acqua.
 
 PENSATO PER I PIÙ PICCOLI
+• Per l'età della scuola dell'infanzia, dai quattro anni circa.
 • Nessun tempo da battere e nessuna punizione: dopo un errore si riprova con calma.
-• Dopo due errori arriva un aiuto.
+• Dopo due errori arriva un piccolo aiuto.
 • Le sillabe più difficili tornano qualche turno dopo, per ripassarle.
-• 70 sillabe e tante parole di tutti i giorni.
+• Una stella per ogni risposta giusta al primo colpo, e una festa alla quinta stella.
 
-DUE LINGUE
-• Italiano e russo nella stessa app, ognuno con le sue sillabe, le sue parole e la sua voce.
-• Il gioco parte nella lingua del dispositivo. Si cambia nella pagina per i genitori, con il pulsante "i".
+TRE LINGUE IN UNA SOLA APP
+• Italiano: 70 sillabe (MA, ME, MI…) e tante parole di tutti i giorni.
+• Russo e inglese, ognuno con le sue sillabe, le sue parole e la sua voce.
+• Utile per le famiglie bilingui e per chi impara una seconda lingua. La lingua si cambia nella pagina per i genitori, con il pulsante "i".
 
 TRANQUILLO PER I GENITORI
 • Niente pubblicità, acquisti, account o collegamenti esterni.
@@ -23,4 +25,4 @@ TRANQUILLO PER I GENITORI
 • Funziona senza Internet.
 • Per telefoni, tablet e Android TV, anche con il telecomando.
 
-Software libero, licenza GNU GPL.
+Sillandia è software libero con licenza GNU GPL: il codice è pubblico.

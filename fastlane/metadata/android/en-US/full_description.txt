@@ -1,25 +1,28 @@
-Sillandia is the land of syllables. Dino, a little dinosaur, helps children of about four take their first steps towards reading, in Italian or in Russian. Every task is spoken: no reading is needed.
+Sillandia is the land of syllables, where Dino the little dinosaur helps children take their first steps towards reading. Five calm games, spoken aloud from start to finish: your child does not need to read a single word to play.
 
 FIVE GAMES
 • Listen: hear a syllable and touch it among three.
 • Build: hear a word and put its syllables in order.
-• Guess: look at the picture and find the syllable the word begins with.
+• Guess: look at the picture and find the syllable the word starts with.
 • Find: hear a word and touch the right picture.
 • River: catch the syllable you hear while it drifts on the water.
 
 MADE FOR SMALL CHILDREN
+• For preschool age, from about four.
 • No timers and no punishments: after a mistake, try again calmly.
-• After two mistakes comes a hint.
-• The hardest syllables come back a few rounds later.
+• After two mistakes a gentle hint shows the way.
+• The hardest syllables come back a few rounds later, so practice goes where it is needed.
+• A star for every answer right at the first try, and a party at the fifth star.
 
-TWO LANGUAGES
-• Italian and Russian, each with its own syllables, words and voice.
-• Change the language on the parents' page, with the "i" button. The games are not available in English.
+THREE LANGUAGES IN ONE APP
+• English: 70 short-vowel syllables such as CAT, PEN and SUN, and 57 everyday words, chosen so that a syllable always sounds the same.
+• Italian and Russian: the classic syllable grid (MA, ME, MI…) and familiar words.
+• Handy for bilingual families and for children learning a second language. Change the language on the parents' page, with the "i" button.
 
 CALM FOR PARENTS
-• No ads, purchases, accounts or outside links.
+• No ads, no purchases, no accounts, no outside links.
 • No data collected and no permissions requested.
-• Works without the Internet.
+• Works offline, anywhere.
 • For phones, tablets and Android TV, also with the remote.
 
-Free software, GNU GPL licence.
+Sillandia is free software under the GNU GPL: the source code is public.
