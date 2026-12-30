@@ -32,13 +32,23 @@ Play asks for.
 
 ## On Google Play
 
-Build the bundle with `./gradlew bundleRelease` and upload
+The whole kit is made by one command (it needs Python with Pillow):
+
+```sh
+python tools/play_kit.py --build
+```
+
+It builds the signed bundle and writes `dist/sillandia-play-store/`, and a `.zip` of it,
+with the bundle, the texts, the graphics and the screenshots for the three languages,
+captioned phone screenshots, pictures and posts for social networks, and a `README.txt`
+that goes through Play Console step by step.
+
+To build only the bundle, run `./gradlew bundleRelease` and upload
 `app/build/outputs/bundle/release/app-release.aab`. The application id,
 `it.golovchenko.sillandia`, can never change after the first upload.
 
-Texts and pictures are in `fastlane/metadata/android/`, one folder per language
-(`en-US` has no screenshots). In Play Console, add each language as a translation of
-the store listing.
+Texts and pictures are in `fastlane/metadata/android/`, one folder per language. In
+Play Console, add each language as a translation of the store listing.
 
 - **Rights:** Google Play asks you to have the rights to everything in the app.
 - **Ads:** no. **App access:** everything available without a login.

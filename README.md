@@ -4,7 +4,7 @@
 
 # Sillandia · Слогандия
 
-**Five spoken syllable games for small children, in Italian and Russian.**
+**Five spoken syllable games for small children, in Italian, Russian and English.**
 
 [![CI](https://github.com/euler2dot7/sillandia/actions/workflows/ci.yml/badge.svg)](https://github.com/euler2dot7/sillandia/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/euler2dot7/sillandia)](https://github.com/euler2dot7/sillandia/releases/latest)
@@ -14,7 +14,7 @@
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![Permissions: none](https://img.shields.io/badge/permissions-none-brightgreen)
 
-<img src="docs/img/home-tablet-it.png" width="410" alt="Main screen in Italian"> <img src="docs/img/home-tablet-ru.png" width="410" alt="Main screen in Russian">
+<img src="docs/img/home-tablet-it.png" width="270" alt="Main screen in Italian"> <img src="docs/img/home-tablet-ru.png" width="270" alt="Main screen in Russian"> <img src="docs/img/home-tablet-en.png" width="270" alt="Main screen in English">
 
 </div>
 
@@ -23,15 +23,15 @@ towards reading. Every task is spoken, so nothing has to be read. It is an app
 for Android phones, tablets and TV, with no ads, no tracking, no network access
 and no permissions.
 
-*🇮🇹 Cinque giochi con Dino per scoprire le sillabe, in italiano e in russo.*
-*🇷🇺 Пять игр с Дино для первых шагов к чтению, на русском и итальянском.*
+*🇮🇹 Cinque giochi con Dino per scoprire le sillabe, in italiano, russo e inglese.*
+*🇷🇺 Пять игр с Дино для первых шагов к чтению, на русском, итальянском и английском.*
 
 ## The games
 
 | Listen | Build | Guess | Find | River |
 |:---:|:---:|:---:|:---:|:---:|
 | <img src="docs/img/phone-2-game1.png" width="150" alt="Listen"> | <img src="docs/img/phone-3-game2.png" width="150" alt="Build"> | <img src="docs/img/phone-4-game3.png" width="150" alt="Guess"> | <img src="docs/img/phone-5-game4.png" width="150" alt="Find"> | <img src="docs/img/phone-6-game5.png" width="150" alt="River"> |
-| Ascolta · Слушай | Costruisci · Собери | Indovina · Угадай | Trova · Найди | Fiume · Река |
+| Ascolta · Слушай · Listen | Costruisci · Собери · Build | Indovina · Угадай · Guess | Trova · Найди · Find | Fiume · Река · River |
 | Touch the syllable you hear | Put the syllables of a word in order | Which syllable does it begin with? | Touch the picture of the word | Catch the syllable drifting on the water |
 
 Tapping at random does not pay, but nothing is ever punished:
@@ -47,8 +47,8 @@ Tapping at random does not pay, but nothing is ever punished:
 Download the APK from the [latest release](https://github.com/euler2dot7/sillandia/releases/latest)
 and open it on the device.
 
-The game starts in Russian on a Russian device and in Italian on any other. To
-change it, touch **i** in the corner of the main screen and choose the language.
+The game starts in the language of the device if that is Italian, Russian or
+English, and in English on any other device. To change it, touch **i** in the corner of the main screen and choose the language.
 The choice is remembered.
 
 ## Build
@@ -70,11 +70,11 @@ for Google Play. They are signed when `RELEASE_STORE_FILE`,
 
 ```sh
 tests/run.sh                                   # the rules; needs only a JDK
-tests/device/drive.py <adb-serial> [it|ru]     # plays every game by touch
-tests/device/drive_tv.py <adb-serial> [it|ru]  # plays with the TV remote's keys only
+tests/device/drive.py <adb-serial> [it|ru|en]     # plays every game by touch
+tests/device/drive_tv.py <adb-serial> [it|ru|en]  # plays with the TV remote's keys only
 ```
 
-`tests/run.sh` runs 30 tests on the rules, with fakes for the voice, the clock
+`tests/run.sh` runs 31 tests on the rules, with fakes for the voice, the clock
 and the storage. It also checks that every recording the games can ask for exists.
 
 The device scripts need Python 3 and a debug build, which writes each round and
@@ -115,7 +115,7 @@ Green layers are pure Java; blue ones use Android.
 | `domain` | `RoundFactory` makes the rounds, `ReviewQueue` brings mistakes back, `ProgressTracker` keeps stars and mistakes |
 | `domain.port` | What the rules need from outside: `ContentRepository`, `SpeechService`, `SoundEffects`, `ProgressStore`, `Scheduler` |
 | `presentation` | `GameController` holds the flow shared by all games (listen first, freeze, hint, star, party), with one subclass per game; `AppLang` and `UiStrings` hold the languages |
-| `data` | `AssetSpeechService` plays the recordings, `ChimeSoundEffects` synthesizes the chimes, `ItalianContent` and `RussianContent` are the word tables, `Prefs…Store` save on the device |
+| `data` | `AssetSpeechService` plays the recordings, `ChimeSoundEffects` synthesizes the chimes, `ItalianContent`, `RussianContent` and `EnglishContent` are the word tables, `Prefs…Store` save on the device |
 | `ui` | `MainActivity` decides what is on screen; each screen observes a controller and redraws |
 | `app` | `App`, the only place that picks a concrete class for each port |
 
@@ -124,7 +124,8 @@ are the system's emoji; a word whose emoji the device cannot draw is left out.
 
 ### Where to change things
 
-- **Words and syllables:** `ItalianContent.java` and `RussianContent.java`. Every
+- **Words and syllables:** `ItalianContent.java`, `RussianContent.java` and
+  `EnglishContent.java`. Every
   new one needs a recording in `app/src/main/assets/audio/<language>`
   ([`tools/README.md`](tools/README.md)); `tests/run.sh` fails if one is missing.
 - **A new language:** a value in `AppLang`, its words in `UiStrings`, a content
@@ -133,19 +134,34 @@ are the system's emoji; a word whose emoji the device cannot draw is left out.
 - **A new game:** a round in `Rounds`, a method in `RoundFactory`, a controller, a
   body in `ui/screen`, and a line each in `GameScreen.bodyFor` and `MainActivity.newGame`.
 
+### The three languages
+
+Italian and Russian are taught the way their primers do it: a grid of consonant +
+vowel syllables (MA, ME, MI…), and words built from them.
+
+English spelling is not that regular, so the English game uses only syllables that
+follow the common reading rules, and a syllable always has the same sound:
+
+- **closed** syllables end in a consonant and have a short vowel: CAT, RAB-BIT.
+  Seventy of them, all everyday words, are the syllables of "listen" and "river";
+- **open** syllables end in a vowel, which says its name: TI-GER, RO-BOT;
+- the endings **-ER**, **-Y** and **-LE** are fixed: LET-TER, CAN-DY, AP-PLE.
+
+Words that break these rules (banana, tomato) are left out.
+
 ## Repository layout
 
 | Folder | What |
 |---|---|
 | [`app/`](app/) | The Android app |
 | [`tests/`](tests/) | Tests of the rules, and scripts that play the games on a device |
-| [`tools/`](tools/) | How to add a voice recording |
+| [`tools/`](tools/) | How to add a voice recording; `play_kit.py` makes the folder to upload to Google Play |
 | [`fastlane/`](fastlane/metadata/android/) | Texts, graphics and screenshots for the app stores |
 | [`docs/`](docs/) | Web page, [privacy policy](docs/privacy.html), [how to release](docs/RELEASING.md) |
 
 ## Contributing
 
-Corrections to the Italian and Russian words are as welcome as code: see
+Corrections to the Italian, Russian and English words are as welcome as code: see
 [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence

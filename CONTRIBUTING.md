@@ -28,7 +28,7 @@ syllable that sounds bad or something a child did not understand. Open an
 - **No libraries.** Only Java and the Android SDK.
 - **Layers.** `domain` and `presentation` never import an Android class;
   `tests/run.sh` compiles them without Android to make sure.
-- **Both languages.** A new game or rule works in Italian and in Russian.
+- **All languages.** A new game or rule works in Italian, Russian and English.
 
 ## Licence of your contributions
 
