@@ -7,7 +7,8 @@ package it.sillabe.sillandia.presentation;
  */
 public enum AppLang {
     IT("it", "Italiano"),
-    RU("ru", "Русский");
+    RU("ru", "Русский"),
+    EN("en", "English");
 
     private final String key, ownName;
 
@@ -27,13 +28,13 @@ public enum AppLang {
 
     /**
      * The language to start in: the one chosen on the parents' page if there is
-     * one, otherwise the device's if the game speaks it, otherwise Italian.
+     * one, otherwise the device's if the game speaks it, otherwise English.
      *
      * @param savedKey       {@link #key()} of the chosen language, or null
      * @param deviceLanguage two-letter code of the device's language
      */
     public static AppLang startingWith(String savedKey, String deviceLanguage) {
-        AppLang fallback = IT;
+        AppLang fallback = EN;
         for (AppLang lang : values()) {
             if (lang.key.equals(savedKey)) return lang;
             if (lang.key.equals(deviceLanguage)) fallback = lang;

@@ -2,6 +2,7 @@
 package it.sillabe.sillandia;
 
 import it.sillabe.sillandia.data.ClipFiles;
+import it.sillabe.sillandia.data.EnglishContent;
 import it.sillabe.sillandia.data.ItalianContent;
 import it.sillabe.sillandia.data.RussianContent;
 import it.sillabe.sillandia.domain.ProgressTracker;
@@ -65,6 +66,8 @@ public final class AllTests {
 
     private static final ContentRepository IT = new ItalianContent();
     private static final ContentRepository RU = new RussianContent();
+    private static final ContentRepository EN = new EnglishContent();
+    private static final ContentRepository[] ALL = {IT, RU, EN};
 
     private static ListenGameController listen(Fakes.Speech speech, ProgressTracker progress) {
         return new ListenGameController(speech, new Fakes.Fx(), new RoundFactory(IT, new Random(1)),
@@ -124,23 +127,27 @@ public final class AllTests {
         });
 
         test("build round: pieces are the word's syllables, never one-syllable words", () -> {
-            RoundFactory f = new RoundFactory(IT, new Random(3));
-            for (int i = 0; i < 200; i++) {
-                Rounds.Build r = f.nextBuildRound();
-                check(r.word.syllables().size() > 1, "one-syllable word " + r.word);
-                equal(sorted(r.word.syllables()), sorted(r.pieces), "pieces");
+            for (ContentRepository repo : ALL) {
+                RoundFactory f = new RoundFactory(repo, new Random(3));
+                for (int i = 0; i < 200; i++) {
+                    Rounds.Build r = f.nextBuildRound();
+                    check(r.word.syllables().size() > 1, "one-syllable word " + r.word);
+                    equal(sorted(r.word.syllables()), sorted(r.pieces), "pieces");
+                }
             }
         });
 
         test("first syllable: answer included, wrong choices start with another letter", () -> {
-            RoundFactory f = new RoundFactory(IT, new Random(4));
-            for (int i = 0; i < 200; i++) {
-                Rounds.First r = f.nextFirstSyllableRound();
-                equal(3, r.choices.size(), "choices");
-                check(r.choices.contains(r.answer()), "answer included");
-                for (Syllable c : r.choices) {
-                    if (!c.equals(r.answer())) {
-                        check(c.text().charAt(0) != r.answer().text().charAt(0), "same first letter " + c);
+            for (ContentRepository repo : ALL) {
+                RoundFactory f = new RoundFactory(repo, new Random(4));
+                for (int i = 0; i < 200; i++) {
+                    Rounds.First r = f.nextFirstSyllableRound();
+                    equal(3, new HashSet<>(r.choices).size(), "distinct choices");
+                    check(r.choices.contains(r.answer()), "answer included");
+                    for (Syllable c : r.choices) {
+                        if (!c.equals(r.answer())) {
+                            check(c.text().charAt(0) != r.answer().text().charAt(0), "same first letter " + c);
+                        }
                     }
                 }
             }
@@ -156,8 +163,29 @@ public final class AllTests {
             }
         });
 
+        test("English content: 70 short syllables, 14 for each vowel, and words with their own pictures", () -> {
+            equal(70, new HashSet<>(EN.syllables()).size(), "syllables");
+            Map<Character, Integer> perVowel = new java.util.HashMap<>();
+            for (Syllable s : EN.syllables()) {
+                String t = s.text();
+                check(t.matches("[B-DF-HJ-NP-TV-Z][AEIOU][B-DF-HJ-NP-TV-Z]"), "not consonant-vowel-consonant: " + t);
+                perVowel.merge(t.charAt(1), 1, Integer::sum);
+            }
+            for (int count : perVowel.values()) equal(14, count, "syllables for each vowel");
+            equal(57, EN.words().size(), "words");
+            Set<String> texts = new HashSet<>(), pictures = new HashSet<>();
+            for (WordItem w : EN.words()) {
+                check(texts.add(w.text()), "duplicate word " + w);
+                // A picture that could be two words would make "guess" unfair.
+                check(pictures.add(w.emoji()), "picture used twice: " + w);
+                for (String s : w.syllables()) check(s.length() <= 4, "syllable too long for a tile: " + s);
+                // A one-syllable word must be one of the syllables taught in "listen".
+                if (w.syllables().size() == 1) check(EN.syllables().contains(w.firstSyllable()), "not taught: " + w);
+            }
+        });
+
         test("match round: 3 choices, target included, all pictures different", () -> {
-            for (ContentRepository repo : new ContentRepository[]{IT, RU}) {
+            for (ContentRepository repo : ALL) {
                 RoundFactory f = new RoundFactory(repo, new Random(5));
                 String previous = "";
                 for (int i = 0; i < 200; i++) {
@@ -462,22 +490,25 @@ public final class AllTests {
             equal("word_banana", ClipFiles.fileKey("word_banana"), "latin untouched");
         });
 
-        test("the game starts in the chosen language, else the device's, else Italian", () -> {
+        test("the game starts in the chosen language, else the device's, else English", () -> {
             equal(AppLang.RU, AppLang.startingWith(null, "ru"), "Russian device");
             equal(AppLang.IT, AppLang.startingWith(null, "it"), "Italian device");
-            equal(AppLang.IT, AppLang.startingWith(null, "en"), "any other device");
+            equal(AppLang.EN, AppLang.startingWith(null, "en"), "English device");
+            equal(AppLang.EN, AppLang.startingWith(null, "de"), "any other device");
+            equal(AppLang.EN, AppLang.startingWith("en", "it"), "a choice wins over the device");
             equal(AppLang.IT, AppLang.startingWith("it", "ru"), "a choice wins over the device");
             equal(AppLang.RU, AppLang.startingWith("ru", "it"), "a choice wins over the device");
             equal(AppLang.RU, AppLang.startingWith("xx", "ru"), "an unknown saved value is ignored");
         });
 
-        test("every voice clip the games can ask for exists (Italian and Russian)", () -> {
+        test("every voice clip the games can ask for exists (Italian, Russian and English)", () -> {
             String assets = System.getProperty("assets");
             check(assets != null, "run through tests/run.sh, which passes -Dassets");
             String[] fixed = {"welcome", "celebrate", "hint", "instr_listen", "instr_build", "instr_first",
                 "instr_match", "instr_river", "praise_1", "praise_2", "praise_3", "praise_4", "praise_5",
                 "praise_6", "retry_1", "retry_2", "retry_3"};
-            Object[][] languages = {{IT, "audio/" + AppLang.IT.key()}, {RU, "audio/" + AppLang.RU.key()}};
+            Object[][] languages = {{IT, "audio/" + AppLang.IT.key()}, {RU, "audio/" + AppLang.RU.key()},
+                {EN, "audio/" + AppLang.EN.key()}};
             int checked = 0;
             for (Object[] language : languages) {
                 ContentRepository repo = (ContentRepository) language[0];
@@ -495,7 +526,7 @@ public final class AllTests {
                     checked++;
                 }
             }
-            check(checked > 300, "only " + checked + " clips checked");
+            check(checked > 500, "only " + checked + " clips checked");
         });
 
         System.out.println("\n" + passed + " passed, " + failed + " failed");

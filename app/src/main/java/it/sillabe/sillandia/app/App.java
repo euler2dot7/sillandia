@@ -5,6 +5,7 @@ import android.app.Application;
 import it.sillabe.sillandia.data.AssetSpeechService;
 import it.sillabe.sillandia.data.ChimeSoundEffects;
 import it.sillabe.sillandia.data.DrawableWordsContent;
+import it.sillabe.sillandia.data.EnglishContent;
 import it.sillabe.sillandia.data.HandlerScheduler;
 import it.sillabe.sillandia.data.ItalianContent;
 import it.sillabe.sillandia.data.PrefsLanguageStore;
@@ -45,6 +46,7 @@ public final class App extends Application {
         progress.load();
         contents.put(AppLang.IT, new DrawableWordsContent(new ItalianContent()));
         contents.put(AppLang.RU, new DrawableWordsContent(new RussianContent()));
+        contents.put(AppLang.EN, new DrawableWordsContent(new EnglishContent()));
     }
 
     /** The language of the games, the voice and the words on screen. */

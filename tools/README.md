@@ -9,7 +9,8 @@ You do not need these scripts to build the app.
 
 ## Adding a word
 
-1. Add it to the content table: `ItalianContent.java` or `RussianContent.java`.
+1. Add it to the content table: `ItalianContent.java`, `RussianContent.java` or
+   `EnglishContent.java`.
 2. Record the word, and each syllable that is new. About half a second for a
    syllable, with no silence at the start. Save it as MP3 in the folder of its
    language, named after its key (`word_luna.mp3`).

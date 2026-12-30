@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Plays every game on a connected phone or tablet (or emulator) by touch.
 
-    tests/device/drive.py <adb-serial> [it|ru]
+    tests/device/drive.py <adb-serial> [it|ru|en]
 
 Needs a DEBUG build installed: debug builds write each round and its right
 answer to the log (tag "Sillandia"), which is how this script knows what to
@@ -15,10 +15,11 @@ import html, re, subprocess, sys, time
 
 PKG = "it.golovchenko.sillandia"
 ACTIVITY = "/it.sillabe.sillandia.ui.MainActivity"
-PARENTS = {"it": "Per i genitori", "ru": "Для родителей"}
-LANGUAGES = {"it": "Italiano", "ru": "Русский"}
+PARENTS = {"it": "Per i genitori", "ru": "Для родителей", "en": "For parents"}
+LANGUAGES = {"it": "Italiano", "ru": "Русский", "en": "English"}
 CARDS = {"it": ["Ascolta", "Costruisci", "Indovina", "Trova", "Fiume"],
-         "ru": ["Слушай", "Собери", "Угадай", "Найди", "Река"]}
+         "ru": ["Слушай", "Собери", "Угадай", "Найди", "Река"],
+         "en": ["Listen", "Build", "Guess", "Find", "River"]}
 
 
 class Device:
@@ -330,10 +331,13 @@ def home_language(d):
     return next((l for l in CARDS if CARDS[l][0] in shown), None)
 
 
+def other_language(lang):
+    return "ru" if lang == "it" else "it"
+
+
 def choose_language(d, lang):
     """On the parents' page: switches to another language and back, and ends in `lang`."""
-    other = "ru" if lang == "it" else "it"
-    for choice in (other, lang):
+    for choice in (other_language(lang), lang):
         d.tap_desc(LANGUAGES[choice])
         time.sleep(1.5)
         d.check(d.find(LANGUAGES[choice]) is not None, "the parents' page stays open after choosing " + LANGUAGES[choice])
@@ -353,7 +357,7 @@ def main():
     print("parents")
     start = home_language(d)
     device = d.adb("shell", "getprop persist.sys.locale; getprop ro.product.locale").split()
-    expected = "ru" if device and device[0].startswith("ru") else "it"
+    expected = device[0][:2] if device and device[0][:2] in CARDS else "en"
     d.check(start == expected, "the first start follows the device's language (%s: %s)" % (device[:1], start))
     d.tap_desc(PARENTS[start])
     time.sleep(2)

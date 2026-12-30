@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Plays the games on an Android TV (or TV emulator) with remote keys only.
 
-    tests/device/drive_tv.py <adb-serial> [it|ru]
+    tests/device/drive_tv.py <adb-serial> [it|ru|en]
 
 Needs a DEBUG build installed (see drive.py). No touch event is ever sent:
 everything is done with the D-pad, OK and Back, the way a child on the sofa
 would do it.
 """
 import sys, time, re, html
-from drive import Device, PKG, ACTIVITY, CARDS, PARENTS, LANGUAGES, home_language
+from drive import Device, PKG, ACTIVITY, CARDS, PARENTS, LANGUAGES, home_language, other_language
 
 LANG = sys.argv[2] if len(sys.argv) > 2 else "it"
 
@@ -158,7 +158,9 @@ def river_game(d):
             break
         d.key(key)
         time.sleep(0.5)
-    d.check(len(seen) >= 3, "the focus walks over the drifting tiles (%d visited)" % len(seen))
+    # When the tile focused at the start is already the answer, there is nothing to walk over.
+    d.check(len(seen) >= 3 or (caught and len(seen) == 1),
+            "the focus walks over the drifting tiles (%d visited)" % len(seen))
     d.check(caught, "the right syllable can be focused and caught while it drifts")
     back_home(d)
 
@@ -180,7 +182,7 @@ def main():
     d.check(start is not None and focus_to(d, PARENTS[start]), "focus reaches the parents' button")
     ok(d)
     time.sleep(2)
-    for choice in ("ru" if LANG == "it" else "it", LANG):
+    for choice in (other_language(LANG), LANG):
         d.check(focus_to(d, LANGUAGES[choice]), "focus reaches " + LANGUAGES[choice])
         ok(d)
         time.sleep(1.5)

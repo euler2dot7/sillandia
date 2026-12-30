@@ -37,7 +37,10 @@ public final class UiStrings {
     private static final UiStrings RUSSIAN = new UiStrings("Слогандия", "страна слогов",
             "Слушай", "Собери", "Угадай", "Найди", "Река", "Начинается с…", "Для родителей");
 
+    private static final UiStrings ENGLISH = new UiStrings("Sillandia", "the land of syllables",
+            "Listen", "Build", "Guess", "Find", "River", "Starts with…", "For parents");
+
     public static UiStrings of(AppLang lang) {
-        return lang == AppLang.RU ? RUSSIAN : ITALIAN;
+        return lang == AppLang.RU ? RUSSIAN : lang == AppLang.EN ? ENGLISH : ITALIAN;
     }
 }
